@@ -14,6 +14,7 @@ A free, self-hosted CRM for a company that supplies cooling liquid to data cente
 | **Problem** | Deals, contacts and pricing lived in Excel spreadsheets and handwritten notes |
 | **Solution** | A custom web CRM: pipeline by stage, multi-currency totals, follow-up reminders, role-based access, two-factor sign-in |
 | **Users** | 3 to 5 people across India, Europe and the Americas; under 100 customers |
+| **Status** | Handed over; the business owner reviewed it and approved it for use |
 | **Type** | Volunteer project, done for experience |
 | **Timeline** | One month, against a December 31, 2026 handover deadline |
 | **Cost to run** | $0. No subscriptions, no cloud service. Data stays on the owner's own computer. Avoids per-user CRM fees that commonly reach hundreds of dollars a year for a team this size (estimate) |
@@ -67,10 +68,6 @@ I directed this project end to end: gathered requirements from the owner, chose 
 - Verified every flow in a real browser: invite, PIN, QR setup, first sign-in, blocked admin pages, deactivation
 
 I do not claim the AI-generated code is risk-free. That is why the repo has tests, a threat model and a list of known limits.
-
-## Status and honest limits
-
-The system is feature-complete for the agreed scope and tested, and has been handed over to the business, whose owner reviewed it and approved it for use. I security-tested and reviewed it myself, but it has **not** had a third-party security review or a legal privacy review, and I make no compliance claims. Not built yet: CSV import/export, an audit-log viewer page, a settings screen, recovery codes. See [SECURITY.md](SECURITY.md) and [BACKUPS.md](BACKUPS.md).
 
 ## About the demo page
 
