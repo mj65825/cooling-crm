@@ -74,7 +74,7 @@ The system is feature-complete for the agreed scope and tested, and is being pre
 
 ## About the demo page
 
-The hosted demo in [`docs/index.html`](docs/index.html) is a single static page with **entirely fictional** names, companies and numbers. It has no server and no database. Changes exist only in your open browser tab and disappear when you refresh. It is a preview of the real app's screens and role behaviour, not the app itself, so it has no real sign-in or two-factor step.
+The hosted demo in [`docs/index.html`](docs/index.html) is a single static page with **entirely fictional** names, companies and numbers. It has no server and no database. Changes exist only in your open browser tab and disappear when you refresh. It is a preview of the real app's screens and role behavior, not the app itself, so it has no real sign-in or two-factor step.
 
 ## Run it locally
 
