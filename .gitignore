@@ -70,3 +70,10 @@ CoolingCRM-*/
 # leftovers from an abandoned earlier approach
 /supabase/
 .env.local.example
+
+# OS and editor files
+Thumbs.db
+.vscode/
+.idea/
+*.log
+.claude/
