@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Design tokens. Every screen uses these names (bg-surface, text-ink-3, ...),
+   so the light and dark looks are defined in ONE place.
+   Stage colors are one blue family stepped light to dark (validated with the
+   data-viz palette checker, light and dark): later stages read as "more".
+   --------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+  --bg: #f3f6fb;
+  --surface: #ffffff;
+  --surface-2: #f7f9fc;
+  --line: #e1e7f0;
+  --line-strong: #c8d2e1;
+  --ink: #0f1b2d;
+  --ink-2: #3d4e66;
+  --ink-3: #5d6e86;
+  --brand: #1b64be;
+  --brand-hover: #1757ac;
+  --brand-soft: #e7f0fb;
+  --link: #1b64be;
+  --ok: #0a6b1e;
+  --ok-soft: #e5f5e8;
+  --warn: #8a5a00;
+  --warn-soft: #fff3d4;
+  --bad: #b42318;
+  --bad-soft: #fdecea;
+  --stage-1: #84b9f3;
+  --stage-2: #519ced;
+  --stage-3: #257de0;
+  --stage-4: #1b64be;
+  --stage-5: #0f4a96;
+  --shadow: 0 1px 2px rgb(16 24 40 / 0.05), 0 1px 3px rgb(16 24 40 / 0.07);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0a111f;
+    --surface: #111a2b;
+    --surface-2: #0d1524;
+    --line: #1f2d46;
+    --line-strong: #2e4062;
+    --ink: #e8eef8;
+    --ink-2: #b6c3d8;
+    --ink-3: #8fa0ba;
+    --brand: #1b64be;
+    --brand-hover: #2370cd;
+    --brand-soft: #132a4b;
+    --link: #6aabf1;
+    --ok: #56d36e;
+    --ok-soft: #0f2a19;
+    --warn: #f3c04f;
+    --warn-soft: #2c2410;
+    --bad: #ff8f89;
+    --bad-soft: #321517;
+    --stage-1: #1757ac;
+    --stage-2: #2370cd;
+    --stage-3: #338ced;
+    --stage-4: #6aabf1;
+    --stage-5: #9dc8f7;
+    --shadow: 0 0 0 1px rgb(255 255 255 / 0.02);
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-link: var(--link);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-stage-1: var(--stage-1);
+  --color-stage-2: var(--stage-2);
+  --color-stage-3: var(--stage-3);
+  --color-stage-4: var(--stage-4);
+  --color-stage-5: var(--stage-5);
+  --shadow-card: var(--shadow);
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A clear keyboard focus ring everywhere. */
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--brand-soft);
+  color: var(--ink);
+}
+
+/* Numbers line up in columns. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Native dropdown arrows and date pickers follow the theme. */
+select, input[type="date"] {
+  color-scheme: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

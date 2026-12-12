@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cooling CRM: clickable demo (fake data)</title>
+<meta name="description" content="Interactive demo of a free, custom-built CRM for data center cooling liquid sales. All data is fictional.">
+<style>
+:root{--bg:#f6f8fb;--surface:#fff;--surface2:#eef2f7;--ink:#0f1a2b;--ink2:#3b4a60;--ink3:#66758c;--line:#dde4ee;--line2:#c6d0de;--brand:#1b64be;--brandsoft:#e3eefc;--link:#1b64be;--ok:#117a3e;--oksoft:#e0f4e8;--bad:#b42318;--badsoft:#fdeceb;--warn:#8a5a00;--warnsoft:#fff4db;--shadow:0 1px 2px rgba(15,26,43,.06);--s1:#84b9f3;--s2:#519ced;--s3:#257de0;--s4:#1b64be;--s5:#0f4a96}
+[data-theme=dark]{--bg:#0a1220;--surface:#111b2e;--surface2:#18253b;--ink:#eaf0fa;--ink2:#b5c2d6;--ink3:#8394ad;--line:#1e2d47;--line2:#2b3d5d;--brand:#2370cd;--brandsoft:#16294a;--link:#6aabf1;--ok:#5ad08a;--oksoft:#10301f;--bad:#ff8a80;--badsoft:#3a1714;--warn:#f2b84b;--warnsoft:#3a2c0c;--shadow:none;--s1:#1757ac;--s2:#2370cd;--s3:#338ced;--s4:#6aabf1;--s5:#9dc8f7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--link);text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.banner{background:var(--warnsoft);color:var(--warn);text-align:center;padding:8px 12px;font-size:13px;font-weight:600}
+header{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink)}
+.logo{width:32px;height:32px;border-radius:9px;background:var(--brand);display:grid;place-items:center}
+nav{display:flex;gap:4px;flex:1;overflow-x:auto}
+nav a{padding:6px 12px;border-radius:8px;color:var(--ink2);font-weight:600;font-size:14px;white-space:nowrap}
+nav a:hover{background:var(--surface2)}nav a.on{background:var(--brandsoft);color:var(--link)}
+.me{display:flex;align-items:center;gap:10px;font-size:13px}
+.me small{display:block;color:var(--ink3)}
+.av{width:30px;height:30px;border-radius:50%;background:var(--brandsoft);color:var(--link);display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:9px;padding:8px 14px;font-weight:600;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line2);border-radius:9px;padding:6px 12px;font-weight:600;cursor:pointer}
+.ghost:hover{background:var(--surface2)}
+.danger{background:#b42318;color:#fff;border:0;border-radius:9px;padding:6px 12px;font-weight:600;cursor:pointer}
+main{max-width:1120px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin:28px 0 10px}
+.muted{color:var(--ink3);font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:2fr 1fr 1fr}.g2{grid-template-columns:2fr 1fr}.g3e{grid-template-columns:repeat(3,1fr)}
+@media(max-width:800px){.g3,.g2,.g3e{grid-template-columns:1fr}}
+.k{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);font-weight:600}
+.big{font-size:26px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+.money{display:flex;flex-wrap:wrap;gap:4px 22px}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);color:inherit}
+.row:first-child{border-top:0}
+a.row:hover{background:var(--surface2)}
+.row b{display:block;color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:99px;padding:1px 10px;font-size:12px;font-weight:600;color:var(--ink2)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.bar-t{height:10px;border-radius:9px;background:var(--surface2);overflow:hidden;min-width:60px}
+.bar-t i{display:block;height:100%;border-radius:9px;background:var(--brand)}
+.stage{display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:center;padding:7px 0;color:inherit}
+.stage:hover{background:var(--surface2)}
+.stage .t{height:12px;border-radius:9px;background:var(--surface2);overflow:hidden}.stage .t i{display:block;height:100%;border-radius:9px}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:14px 0 18px}
+.tabs a{border:1px solid var(--line2);background:var(--surface);color:var(--ink2);padding:4px 13px;border-radius:99px;font-size:14px;font-weight:600;white-space:nowrap}
+.tabs a.on{background:var(--brand);border-color:var(--brand);color:#fff}
+label{display:block;font-size:13px;font-weight:600;color:var(--ink2)}
+input,select,textarea{width:100%;margin-top:4px;background:var(--bg);border:1px solid var(--line2);border-radius:9px;padding:8px 10px}
+.form{display:grid;gap:12px;grid-template-columns:1fr 1fr}.form .full{grid-column:1/-1}
+@media(max-width:700px){.form{grid-template-columns:1fr}}
+.late{color:var(--bad)}.tag-ok{background:var(--oksoft);color:var(--ok);border-radius:99px;padding:1px 10px;font-size:12px;font-weight:600}
+.tag-warn{background:var(--warnsoft);color:var(--warn);border-radius:99px;padding:1px 10px;font-size:12px;font-weight:600}
+.tag-off{background:var(--surface2);color:var(--ink3);border-radius:99px;padding:1px 10px;font-size:12px;font-weight:600}
+.note{border-left:3px solid var(--brand);padding:2px 0 2px 12px;margin:10px 0;white-space:pre-wrap;word-break:break-word}
+.callout{border:1px solid var(--line2);background:var(--brandsoft);border-radius:12px;padding:14px 16px;font-size:14px}
+code,.mono{font-family:ui-monospace,Consolas,monospace;font-size:13px;word-break:break-all}
+.pin{font:700 28px ui-monospace,Consolas,monospace;letter-spacing:.08em}
+.login{max-width:460px;margin:60px auto;text-align:center}
+.login .card{text-align:left;margin-top:18px}
+.who{display:grid;gap:10px;margin-top:12px}
+.who button{display:flex;align-items:center;gap:12px;text-align:left;padding:12px;border:1px solid var(--line2);background:var(--surface);border-radius:12px;cursor:pointer;width:100%}
+.who button:hover{background:var(--surface2);border-color:var(--brand)}
+.who small{display:block;color:var(--ink3)}
+footer{text-align:center;color:var(--ink3);font-size:13px;padding:10px 20px 40px}
+</style>
+</head>
+<body>
+<div class="banner">Interactive demo. Every name, number and company here is made up. Changes live only in this browser tab and vanish on refresh.</div>
+<div id="app"></div>
+<footer>Cooling CRM demo. The real app is free, runs on your own computer, and uses SQLite. This page is a fake-data preview of it.</footer>
+
+<script>
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtMoney = (v, c) => new Intl.NumberFormat("en-IN", {style:"currency", currency:c, maximumFractionDigits:0}).format(v);
+const dayISO = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+const fmtDate = s => new Date(s + "T12:00:00").toLocaleDateString("en-GB", {day:"numeric", month:"short", year:"numeric"});
+const initials = n => n.split(" ").map(w => w[0]).join("").slice(0, 2);
+const STAGES = ["lead","qualified","sample","quote","negotiation","won","lost"];
+const SL = {lead:"Lead", qualified:"Qualified", sample:"Sample / Trial", quote:"Quote", negotiation:"Negotiation", won:"Won", lost:"Lost"};
+const SC = {lead:"var(--s1)", qualified:"var(--s2)", sample:"var(--s3)", quote:"var(--s4)", negotiation:"var(--s5)", won:"var(--ok)", lost:"var(--bad)"};
+const OPEN = ["lead","qualified","sample","quote","negotiation"];
+
+const D = {
+  teams: ["India sales", "Europe and Americas"],
+  users: [
+    {id:1, name:"Asha Verma", email:"admin@demo.test", role:"admin", team:null, active:true, last:"today"},
+    {id:2, name:"Meera Nair", email:"manager@demo.test", role:"manager", team:"India sales", active:true, last:"yesterday"},
+    {id:3, name:"Ravi Kumar", email:"ravi@demo.test", role:"rep", team:"India sales", active:true, last:"2 days ago"},
+    {id:4, name:"Sofia Martin", email:"sofia@demo.test", role:"rep", team:"Europe and Americas", active:true, last:"today"}
+  ],
+  companies: [
+    {id:1, name:"Zephyrine Digital", country:"United Arab Emirates", source:"Partner", owner:2, contacts:[["Omar Haddad","Facilities lead"],["Layla Aziz","Procurement"]]},
+    {id:2, name:"Kestrel Rack Services", country:"Netherlands", source:"Outreach", owner:4, contacts:[["Joost de Vries","Operations"]]},
+    {id:3, name:"Halcyon Compute Pvt Ltd", country:"India", source:"Referral", owner:3, contacts:[["Dev Malhotra","Engineering"],["Anita Rao","Finance"]]},
+    {id:4, name:"Cirrus Vale Hosting", country:"India", source:"Website", owner:3, contacts:[["Nikhil Jain","Founder"]]},
+    {id:5, name:"Quillon Datacenters", country:"India", source:"Trade show", owner:3, contacts:[["Priyanka Iyer","Head of infrastructure"]]},
+    {id:6, name:"Bramblewick Colocation", country:"Germany", source:"Referral", owner:4, contacts:[["Eva Hoffmann","Engineering"],["Lukas Brandt","Procurement"]]},
+    {id:7, name:"Omni Edge Networks", country:"Singapore", source:"Trade show", owner:2, contacts:[["Wei Tan","Operations manager"]]},
+    {id:8, name:"Ondine Data Halls", country:"India", source:"Outreach", owner:3, contacts:[["Karan Mehta","Site engineer"]]},
+    {id:9, name:"Fennimore Hosting", country:"Ireland", source:"Trade show", owner:4, contacts:[["Aoife Byrne","Technical director"]]},
+    {id:10, name:"Marlowe Hyperscale", country:"United States", source:"Website", owner:4, contacts:[["Jordan Ellis","Sourcing"]]}
+  ],
+  deals: [
+    {id:1, co:1, title:"Dubai desert-climate cooling fluid", stage:"qualified", value:1100000, cur:"AED", conf:25, close:"2027-03-18", product:"Dielectric immersion fluid", litres:8000, terms:"DAP"},
+    {id:2, co:2, title:"Amsterdam glycol supply, 3 years", stage:"qualified", value:95000, cur:"EUR", conf:30, close:"2027-04-07", product:"Glycol coolant", litres:20000, terms:"DAP"},
+    {id:3, co:3, title:"GPU pod pilot (two-phase)", stage:"qualified", value:7500000, cur:"INR", conf:35, close:"2027-03-28", product:"Two-phase fluid", litres:3000, terms:"EXW"},
+    {id:4, co:4, title:"Pilot rack, 500 L", stage:"lead", value:900000, cur:"INR", conf:10, close:"2027-05-07", product:"Dielectric immersion fluid", litres:500, terms:"EXW"},
+    {id:5, co:5, title:"Hall 2 immersion cooling rollout", stage:"sample", value:18500000, cur:"INR", conf:60, close:"2027-02-21", product:"Dielectric immersion fluid", litres:40000, terms:"CIF"},
+    {id:6, co:9, title:"Dublin pilot hall", stage:"sample", value:150000, cur:"USD", conf:50, close:"2027-02-10", product:"Dielectric immersion fluid", litres:6000, terms:"DAP"},
+    {id:7, co:6, title:"Frankfurt campus dielectric fluid", stage:"quote", value:420000, cur:"EUR", conf:55, close:"2027-01-22", product:"Dielectric immersion fluid", litres:35000, terms:"DAP"},
+    {id:8, co:7, title:"Singapore colo hall retrofit", stage:"quote", value:260000, cur:"USD", conf:60, close:"2027-02-06", product:"Dielectric immersion fluid", litres:22000, terms:"CIF"},
+    {id:9, co:8, title:"Retrofit: direct-to-chip coolant", stage:"negotiation", value:12000000, cur:"INR", conf:75, close:"2026-12-28", product:"Direct-to-chip coolant", litres:15000, terms:"EXW"},
+    {id:10, co:6, title:"Hamburg retrofit", stage:"negotiation", value:310000, cur:"EUR", conf:70, close:"2027-01-15", product:"Glycol coolant", litres:30000, terms:"DAP"},
+    {id:11, co:5, title:"Glycol coolant top-up 2027", stage:"won", value:2400000, cur:"INR", conf:100, close:"2026-11-18", product:"Glycol coolant", litres:9000, terms:"EXW"},
+    {id:12, co:10, title:"Austin glycol order", stage:"won", value:64000, cur:"USD", conf:100, close:"2026-11-02", product:"Glycol coolant", litres:7000, terms:"FOB"},
+    {id:13, co:10, title:"Austin immersion pilot", stage:"lost", value:90000, cur:"USD", conf:0, close:"2026-10-20", product:"Dielectric immersion fluid", litres:4000, terms:"FOB"}
+  ],
+  follow: [
+    {id:1, deal:1, due:dayISO(-4), note:"Send high-temperature performance data", done:false},
+    {id:2, deal:7, due:dayISO(-3), note:"Follow up on the quote with Lukas", done:false},
+    {id:3, deal:5, due:dayISO(-2), note:"Ask Dev for the trial temperature readings", done:false},
+    {id:4, deal:3, due:dayISO(-1), note:"Send two-phase fluid datasheet and safety data sheet", done:false},
+    {id:5, deal:7, due:dayISO(14), note:"Ask Eva for the site's fluid-handling requirements", done:false},
+    {id:6, deal:9, due:dayISO(5), note:"Confirm delivery schedule", done:false}
+  ],
+  log: [
+    {deal:1, type:"Call", by:"Meera Nair", at:"28 Nov 2026", text:"Introduced by our regional partner. Omar needs a fluid rated for high ambient temperatures."},
+    {deal:7, type:"Meeting", by:"Sofia Martin", at:"3 Dec 2026", text:"Video call with Lukas and Eva. Trial passed. Quote sent for 35,000 L, delivery to Frankfurt in two shipments."},
+    {deal:9, type:"Email", by:"Ravi Kumar", at:"5 Dec 2026", text:"Karan confirmed the retrofit window in the last week of December."}
+  ],
+  nextId: 100
+};
+
+let me = null;
+const user = id => D.users.find(u => u.id === id);
+const company = id => D.companies.find(c => c.id === id);
+const canSeeCompany = c => me.role === "admin" || (me.role === "manager" ? user(c.owner).team === me.team : c.owner === me.id);
+const myCompanies = () => D.companies.filter(canSeeCompany);
+const myDeals = () => D.deals.filter(d => canSeeCompany(company(d.co)));
+const myFollow = () => D.follow.filter(f => myDeals().some(d => d.id === f.deal));
+
+function pill(stage) { return `<span class="pill"><span class="dot" style="background:${SC[stage]}"></span>${SL[stage]}</span>`; }
+function meter(v) { return `<span style="display:inline-flex;align-items:center;gap:8px"><span class="bar-t" style="width:60px"><i style="width:${v}%"></i></span><small class="muted">${v}%</small></span>`; }
+function sumBy(deals, f) { const m = {}; deals.forEach(d => m[d.cur] = (m[d.cur] || 0) + f(d)); return m; }
+function moneyList(m) { const k = Object.keys(m); return k.length ? k.map(c => fmtMoney(m[c], c)).join(" · ") : "None"; }
+
+function shell(active, body) {
+  const nav = [["#/","Pipeline"],["#/companies","Companies"],["#/deals","Deals"]];
+  if (me.role === "admin") nav.push(["#/people","People"],["#/privacy","Privacy"]);
+  const links = nav.map(([h,t]) => `<a href="${h}" class="${active === h ? "on" : ""}">${t}</a>`).join("");
+  return `<header><div class="bar"><a class="brand" href="#/"><span class="logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 2C8 8 5 11.5 5 15a7 7 0 0 0 14 0c0-3.500-3-7-7-13z"/></svg></span>Cooling CRM</a>
+  <nav aria-label="Main">${links}</nav>
+  <div class="me"><button class="ghost" id="theme" title="Switch light or dark">Light / dark</button><span class="av">${initials(me.name)}</span><span>${esc(me.name)}<small>${me.role[0].toUpperCase() + me.role.slice(1)}</small></span><button class="ghost" id="out">Sign out</button></div></div></header>
+  <main>${body}</main>`;
+}
+
+function loginView() {
+  const rows = D.users.filter(u => u.active).map(u => `<button data-u="${u.id}"><span class="av">${initials(u.name)}</span><span><b>${esc(u.name)}</b><small>${u.role[0].toUpperCase() + u.role.slice(1)}${u.team ? " · " + esc(u.team) : ""} · ${u.role === "admin" ? "sees everything and manages people" : u.role === "manager" ? "sees their team" : "sees only their own customers"}</small></span></button>`).join("");
+  return `<div class="login"><div class="logo" style="margin:0 auto 12px;width:48px;height:48px;border-radius:14px"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M12 2C8 8 5 11.5 5 15a7 7 0 0 0 14 0c0-3.500-3-7-7-13z"/></svg></div>
+  <h1>Cooling CRM</h1><p class="muted">The real app asks for a password and a 6-digit phone code. For this demo, just pick who to sign in as and notice how the screens change.</p>
+  <div class="card"><b>Sign in as</b><div class="who">${rows}</div></div></div>`;
+}
+
+function dashboard() {
+  const deals = myDeals(), open = deals.filter(d => OPEN.includes(d.stage));
+  const weighted = sumBy(open, d => d.value * d.conf / 100);
+  const late = myFollow().filter(f => !f.done && f.due < dayISO(0));
+  const won = deals.filter(d => d.stage === "won"), lost = deals.filter(d => d.stage === "lost");
+  const rate = won.length + lost.length ? Math.round(100 * won.length / (won.length + lost.length)) : 0;
+  const maxN = Math.max(1, ...OPEN.map(s => open.filter(d => d.stage === s).length));
+  const stages = OPEN.map(s => { const ds = open.filter(d => d.stage === s);
+    return `<a class="stage" href="#/deals?stage=${s}"><b>${SL[s]}</b><span class="t"><i style="width:${ds.length ? Math.max(8, 100 * ds.length / maxN) : 0}%;background:${SC[s]}"></i></span><span class="muted"><b style="color:var(--ink)">${ds.length}</b> &nbsp;${ds.length ? moneyList(sumBy(ds, d => d.value)) : "No deals"}</span></a>`; }).join("");
+  const avgWon = won.length ? moneyList(Object.fromEntries(Object.entries(sumBy(won, d => d.value)).map(([c, v]) => [c, v / won.filter(d => d.cur === c).length]))) : "None yet";
+  const lateRows = late.map(f => { const d = D.deals.find(x => x.id === f.deal); return `<div class="row"><span><b><a href="#/deals/${d.id}">${esc(d.title)}</a></b><span class="muted">Was due ${fmtDate(f.due)} · ${esc(user(company(d.co).owner).name)} · ${esc(f.note)}</span></span><button class="ghost" data-done="${f.id}">Mark done</button></div>`; }).join("");
+  const by = {}; late.forEach(f => { const o = user(company(D.deals.find(x => x.id === f.deal).co).owner).name; by[o] = (by[o] || 0) + 1; });
+  const byRows = Object.entries(by).map(([n, c]) => `<div class="row"><span style="display:flex;gap:10px;align-items:center"><span class="av">${initials(n)}</span>${esc(n)}</span><span class="tag-warn">${c}</span></div>`).join("");
+  return `<h1>Pipeline</h1><p class="muted">As of ${new Date().toLocaleDateString("en-GB", {day:"numeric", month:"short", year:"numeric"})}. Showing what ${esc(me.name)} is allowed to see.</p>
+  <div class="grid g3" style="margin-top:18px"><div class="card"><div class="k">Weighted pipeline</div><div class="big money">${Object.keys(weighted).length ? Object.entries(weighted).map(([c, v]) => `<span>${fmtMoney(v, c)}</span>`).join("") : "None"}</div><p class="muted" style="margin:8px 0 0">Deal value × confidence. Each currency is shown separately and never mixed.</p></div>
+  <div class="card"><div class="k">Open deals</div><div class="big">${open.length}</div><p class="muted">Lead through negotiation</p></div>
+  <div class="card"><div class="k">Overdue follow-ups</div><div class="big ${late.length ? "late" : ""}">${late.length}</div><p class="muted">Needs attention today</p></div></div>
+  <div class="grid g2" style="margin-top:16px"><div class="card"><div class="k" style="display:flex;justify-content:space-between"><span>Open deals by stage</span><span style="text-transform:none;letter-spacing:0;font-weight:400">Click a stage to see its deals</span></div><div style="margin-top:8px">${stages}</div></div>
+  <div class="card"><div class="k">Results</div><div style="display:flex;justify-content:space-between;margin-top:8px"><span>Win rate</span><b style="font-size:22px">${rate}%</b></div><div class="bar-t" style="margin:8px 0 14px"><i style="width:${rate}%;background:var(--ok)"></i></div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px"><div style="background:var(--oksoft);color:var(--ok);border-radius:10px;padding:10px"><small>✓ Won</small><div class="big" style="font-size:22px">${won.length}</div></div><div style="border:1px solid var(--line2);border-radius:10px;padding:10px"><small>✕ Lost</small><div class="big" style="font-size:22px">${lost.length}</div></div></div>
+  <p class="muted" style="margin-bottom:0">Average won deal<br><b style="color:var(--ink)">${avgWon}</b></p></div></div>
+  <h2>Overdue follow-ups</h2>${late.length ? `<div class="list">${lateRows}</div>` : `<p class="muted">Nothing overdue. Nice.</p>`}
+  ${me.role !== "rep" && byRows ? `<h2>Overdue by person</h2><div class="list">${byRows}</div>` : ""}`;
+}
+
+function companiesView() {
+  const cs = myCompanies();
+  const rows = cs.map(c => { const n = myDeals().filter(d => d.co === c.id && OPEN.includes(d.stage)).length;
+    return `<a class="row" href="#/companies/${c.id}"><span><b>${esc(c.name)}</b><span class="muted">${esc(c.country)} · ${esc(c.source)}</span></span><span style="display:flex;gap:12px;align-items:center"><span class="pill">${n} open deal${n === 1 ? "" : "s"}</span><span class="muted">${esc(user(c.owner).name)}</span></span></a>`; }).join("");
+  return `<h1>Companies</h1><p class="muted">${cs.length} customers</p><div class="list" style="margin-top:16px">${rows}</div>`;
+}
+
+function companyView(id) {
+  const c = company(id); if (!c || !canSeeCompany(c)) return notFound();
+  const deals = myDeals().filter(d => d.co === id);
+  const contacts = c.contacts.map(([n, r]) => `<div class="row"><span style="display:flex;gap:10px;align-items:center"><span class="av">${initials(n)}</span><span><b>${esc(n)}</b><span class="pill">${esc(r)}</span></span></span><span class="muted">${esc(n.split(" ")[0].toLowerCase())}@${esc(c.name.split(" ")[0].toLowerCase())}.example · +00 000 000 0000</span></div>`).join("");
+  const drows = deals.map(d => `<a class="row" href="#/deals/${d.id}"><span><b>${esc(d.title)}</b><span class="muted">Expected close ${fmtDate(d.close)}</span></span><span style="display:flex;gap:14px;align-items:center">${pill(d.stage)}<b>${fmtMoney(d.value, d.cur)}</b>${meter(d.conf)}</span></a>`).join("");
+  return `<a class="muted" href="#/companies">‹ Companies</a><h1 style="margin-top:6px">${esc(c.name)}</h1><p class="muted"><span class="pill">${esc(c.country)}</span> <span class="pill">${esc(c.source)}</span> Owner: ${esc(user(c.owner).name)}</p>
+  <h2>Contacts (${c.contacts.length})</h2><div class="list">${contacts}</div>
+  <form id="addContact" class="card" style="margin-top:10px"><div class="form"><label>Contact name<input name="n" required maxlength="80"></label><label>Role<input name="r" maxlength="80" placeholder="Procurement"></label><div class="full"><button class="btn">Add contact</button></div></div></form>
+  <h2>Deals (${deals.length})</h2><div class="list">${drows || `<div class="row muted">No deals yet.</div>`}</div>`;
+}
+
+function dealsView(stage) {
+  const s = STAGES.includes(stage) ? stage : null;
+  const ds = myDeals().filter(d => !s || d.stage === s);
+  const tabs = [`<a href="#/deals" class="${!s ? "on" : ""}">All</a>`].concat(STAGES.map(x => `<a href="#/deals?stage=${x}" class="${s === x ? "on" : ""}">${SL[x]}</a>`)).join("");
+  const rows = ds.map(d => `<a class="row" href="#/deals/${d.id}"><span><b>${esc(d.title)}</b><span class="muted">${esc(company(d.co).name)} · ${esc(user(company(d.co).owner).name)}</span></span><span style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">${pill(d.stage)}<b>${fmtMoney(d.value, d.cur)}</b>${meter(d.conf)}<span class="muted">${fmtDate(d.close)}</span></span></a>`).join("");
+  return `<h1>Deals</h1><p class="muted">${ds.length} deal${ds.length === 1 ? "" : "s"}${s ? " in " + SL[s] : ""}.</p><div class="tabs">${tabs}</div>${ds.length ? `<div class="list">${rows}</div>` : `<p class="muted">No deals here yet.</p>`}`;
+}
+
+function dealView(id) {
+  const d = D.deals.find(x => x.id === id); if (!d || !canSeeCompany(company(d.co))) return notFound();
+  const co = company(d.co);
+  const fu = D.follow.filter(f => f.deal === id).sort((a, b) => a.due.localeCompare(b.due)).map(f => { const late = !f.done && f.due < dayISO(0);
+    return `<div class="row"><span><b class="${late ? "late" : ""}">${fmtDate(f.due)}${late ? " (overdue)" : ""}${f.done ? " (done)" : ""}</b><span class="muted">${esc(f.note)}</span></span>${f.done ? "" : `<button class="ghost" data-done="${f.id}">Mark done</button>`}</div>`; }).join("");
+  const log = D.log.filter(l => l.deal === id).map(l => `<div class="card" style="margin-bottom:10px"><span class="muted"><b>${esc(l.type)}</b> · ${esc(l.by)} · ${esc(l.at)}</span><div class="note">${esc(l.text)}</div></div>`).join("");
+  const opts = STAGES.map(s => `<option value="${s}" ${s === d.stage ? "selected" : ""}>${SL[s]}</option>`).join("");
+  return `<a class="muted" href="#/companies/${co.id}">‹ ${esc(co.name)}</a><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:6px"><h1 style="margin:0">${esc(d.title)}</h1>${pill(d.stage)}</div>
+  <div class="card" style="margin-top:16px"><div class="grid g3e"><div><div class="k">Deal value</div><div class="big">${fmtMoney(d.value, d.cur)}</div></div><div><div class="k">Confidence</div><div class="big">${d.conf}%</div></div><div><div class="k">Weighted</div><div class="big" style="color:var(--link)">${fmtMoney(d.value * d.conf / 100, d.cur)}</div></div></div>
+  <div class="grid g3e" style="margin-top:18px;border-top:1px solid var(--line);padding-top:16px"><div><div class="k">Expected close</div>${fmtDate(d.close)}</div><div><div class="k">Product</div>${esc(d.product)}</div><div><div class="k">Volume</div>${d.litres.toLocaleString("en-IN")} L</div><div><div class="k">Shipping terms</div>${esc(d.terms)}</div><div><div class="k">Lead source</div>${esc(co.source)}</div><div><div class="k">Owner</div>${esc(user(co.owner).name)}</div></div></div>
+  <div class="card" style="margin-top:12px;display:flex;gap:12px;align-items:end;flex-wrap:wrap"><label style="flex:1;min-width:200px">Move to stage<select id="stageSel">${opts}</select></label><button class="btn" id="stageBtn">Update stage</button></div>
+  <h2>Follow-ups</h2><div class="list">${fu || `<div class="row muted">No reminders set.</div>`}</div>
+  <form id="addFollow" class="card" style="margin-top:10px"><div class="form"><label>Remind me on<input type="date" name="d" required></label><label>What to do<input name="n" maxlength="200"></label><div class="full"><button class="btn">+ Add reminder</button></div></div></form>
+  <h2>Conversation log</h2>
+  <form id="addNote" class="card" style="margin-bottom:12px"><div class="form"><label class="full">What happened<select name="t"><option>Note</option><option>Call</option><option>Meeting</option><option>Email</option></select></label><label class="full">Notes (type what was said, or paste an email)<textarea name="b" rows="4" maxlength="2000" required></textarea><small class="muted" style="font-weight:400">Keep to business facts. Do not record health, religion, political views, ID numbers or other sensitive personal details.</small></label><div class="full"><button class="btn">+ Add to log</button></div></div></form>
+  ${log || `<p class="muted">Nothing logged yet.</p>`}`;
+}
+
+function peopleView() {
+  const rows = D.users.map(u => { const you = u.id === me.id;
+    return `<div class="row" style="align-items:flex-start"><span style="display:flex;gap:12px;align-items:center"><span class="av" style="width:38px;height:38px">${initials(u.name)}</span><span><b>${esc(u.name)}${you ? ' <span class="muted">(you)</span>' : ""}</b><span class="muted">${esc(u.email)} · last signed in ${esc(u.last)}</span></span></span>
+    <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill">${u.role[0].toUpperCase() + u.role.slice(1)}${u.team ? " · " + esc(u.team) : ""}</span>${u.active ? '<span class="tag-ok">Active</span>' : '<span class="tag-off">Deactivated</span>'}
+    ${you ? "" : u.active ? `<button class="danger" data-deact="${u.id}">Deactivate</button>` : `<button class="ghost" data-react="${u.id}">Reactivate</button>`}</span></div>`; }).join("");
+  const admins = D.users.filter(u => u.role === "admin" && u.active).length;
+  return `<h1>People and access</h1>
+  <div class="card" style="margin-top:14px"><b>Give everyone the least access they need.</b><ul style="margin:8px 0 0;padding-left:20px"><li>Start people as <b>Rep</b>. Raise a role only when the job needs it.</li><li>Keep <b>Admin</b> to two people. You have <b>${admins}</b> active admin${admins === 1 ? "" : "s"}.</li><li>When someone leaves, deactivate them <b>the same day</b>.</li></ul></div>
+  <h2>Invite someone</h2><form id="invite" class="card"><div class="form"><label>Full name<input name="n" required maxlength="80"></label><label>Email<input name="e" type="email" required maxlength="120"></label><label>Role<select name="r"><option value="rep">Rep: sees only their own customers</option><option value="manager">Manager: sees their team</option></select></label><label>Team (optional)<select name="t"><option value="">No team</option>${D.teams.map(t => `<option>${esc(t)}</option>`).join("")}</select></label><div class="full"><button class="btn">Create invite</button></div></div></form>
+  <div id="inviteOut"></div>
+  <h2>People (${D.users.length})</h2><div class="list">${rows}</div>`;
+}
+
+function privacyView() {
+  return `<h1>Privacy requests</h1><div class="card" style="margin-top:14px"><b>When someone asks what you hold about them, or asks you to delete it:</b><ol style="margin:8px 0 0;padding-left:20px"><li>Check the person really is who they say they are.</li><li>Search for them below, then download their data and send it to them.</li><li>To delete, erase the contact. Every action is recorded in the audit log by record number.</li></ol></div>
+  <form id="priv" class="card" style="margin-top:12px"><div class="form"><label>Name<input name="n" placeholder="e.g. Lukas Brandt"></label><label>Email<input name="e" placeholder="e.g. lukas@bramblewick.example"></label><div class="full"><button class="btn">Search</button></div></div></form><div id="privOut"></div>`;
+}
+
+function notFound() { return `<div style="text-align:center;margin-top:60px"><h1>Not found</h1><p class="muted">This page does not exist, or you do not have access to it.</p><a href="#/">Back to the pipeline</a></div>`; }
+
+function render() {
+  const app = $("#app");
+  if (!me) { app.innerHTML = loginView(); app.querySelectorAll("[data-u]").forEach(b => b.onclick = () => { me = user(+b.dataset.u); location.hash = "#/"; render(); }); return; }
+  const [path, qs] = (location.hash || "#/").split("?");
+  const q = new URLSearchParams(qs || ""), p = path.replace(/^#/, "").split("/").filter(Boolean);
+  let body, active = "#/";
+  if (!p.length) body = dashboard();
+  else if (p[0] === "companies") { active = "#/companies"; body = p[1] ? companyView(+p[1]) : companiesView(); }
+  else if (p[0] === "deals") { active = "#/deals"; body = p[1] ? dealView(+p[1]) : dealsView(q.get("stage")); }
+  else if (p[0] === "people" && me.role === "admin") { active = "#/people"; body = peopleView(); }
+  else if (p[0] === "privacy" && me.role === "admin") { active = "#/privacy"; body = privacyView(); }
+  else body = notFound();
+  app.innerHTML = shell(active, body);
+  wire();
+  window.scrollTo(0, 0);
+}
+
+function wire() {
+  const A = $("#app");
+  $("#out").onclick = () => { me = null; location.hash = "#/"; render(); };
+  $("#theme").onclick = () => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === "dark" ? "light" : "dark"; };
+  A.querySelectorAll("[data-done]").forEach(b => b.onclick = () => { D.follow.find(f => f.id === +b.dataset.done).done = true; render(); });
+  const id = +((location.hash.match(/deals\/(\d+)/) || [])[1] || 0);
+  const f = (sel, fn) => { const el = $(sel, A); if (el) el.onsubmit = e => { e.preventDefault(); fn(new FormData(el), el); }; };
+  f("#addFollow", fd => { D.follow.push({id: D.nextId++, deal: id, due: fd.get("d"), note: fd.get("n") || "Follow up", done: false}); render(); });
+  f("#addNote", fd => { D.log.unshift({deal: id, type: fd.get("t"), by: me.name, at: new Date().toLocaleDateString("en-GB", {day:"numeric", month:"short", year:"numeric"}), text: fd.get("b")}); render(); });
+  f("#addContact", fd => { const c = company(+location.hash.split("/")[2]); c.contacts.push([fd.get("n"), fd.get("r") || "Contact"]); render(); });
+  const sb = $("#stageBtn", A); if (sb) sb.onclick = () => { const d = D.deals.find(x => x.id === id); d.stage = $("#stageSel", A).value; if (d.stage === "won") d.conf = 100; if (d.stage === "lost") d.conf = 0; render(); };
+  A.querySelectorAll("[data-deact]").forEach(b => b.onclick = () => { user(+b.dataset.deact).active = false; render(); });
+  A.querySelectorAll("[data-react]").forEach(b => b.onclick = () => { user(+b.dataset.react).active = true; render(); });
+  f("#invite", (fd, el) => {
+    const rnd = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), x => "abcdefghijklmnopqrstuvwxyz0123456789"[x % 36]).join("");
+    const pin = Array.from(crypto.getRandomValues(new Uint8Array(8)), x => x % 10).join("");
+    D.users.push({id: D.nextId++, name: fd.get("n"), email: fd.get("e"), role: fd.get("r"), team: fd.get("t") || null, active: true, last: "never"});
+    render();
+    $("#inviteOut").innerHTML = `<div class="card" style="margin-top:12px;border-color:var(--ok)"><b>Invite created: ${esc(fd.get("e"))}</b><p class="muted" style="margin:4px 0 12px">They can sign in once they finish setup with this link and PIN.</p><div class="k">1. The link (send it by email or chat)</div><p class="mono">https://crm.example/invite/${rnd(43)}</p><div class="k">2. The PIN (give it by a DIFFERENT channel: a phone call, or another app)</div><div class="pin">${pin}</div><div class="callout" style="margin-top:12px"><b>This is the only time the link and PIN are shown.</b> The link works once and expires in 72 hours. Fake values in this demo.</div></div>`;
+    $("#inviteOut").scrollIntoView({block:"center"});
+  });
+  f("#priv", fd => {
+    const n = (fd.get("n") || "").toLowerCase().trim(), e = (fd.get("e") || "").toLowerCase().trim(), hits = [];
+    D.companies.forEach(c => c.contacts.forEach(([name, role]) => { const mail = name.split(" ")[0].toLowerCase() + "@" + c.name.split(" ")[0].toLowerCase() + ".example";
+      if ((n && name.toLowerCase().includes(n)) || (e && mail.includes(e))) hits.push({name, role, c, mail}); }));
+    $("#privOut").innerHTML = hits.length ? `<h2>Found (${hits.length})</h2><div class="list">${hits.map(h => `<div class="row"><span><b>${esc(h.name)}</b><span class="muted">${esc(h.role)} at ${esc(h.c.name)} · ${esc(h.mail)}</span></span><span style="display:flex;gap:8px"><button class="ghost" data-x="${esc(h.name)}">Download their data</button><button class="danger" data-e="${esc(h.name)}">Erase contact</button></span></div>`).join("")}</div>` : `<p class="muted" style="margin-top:12px">No one found.</p>`;
+    $("#privOut").querySelectorAll("[data-x]").forEach(b => b.onclick = () => { b.textContent = "Downloaded (demo)"; });
+    $("#privOut").querySelectorAll("[data-e]").forEach(b => b.onclick = () => { D.companies.forEach(c => c.contacts = c.contacts.filter(x => x[0] !== b.dataset.e)); b.closest(".row").innerHTML = `<span class="tag-ok">Erased and recorded in the audit log (demo)</span>`; });
+  });
+}
+
+addEventListener("hashchange", () => { if (me) render(); });
+if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark";
+render();
+</script>
+</body>
+</html>

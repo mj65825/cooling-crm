@@ -1,0 +1,36 @@
+{
+  "name": "cooling-crm",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "node --test src/lib/",
+    "create-admin": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/create-admin.ts",
+    "demo": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/demo.ts",
+    "demo:reset": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/demo.ts --reset",
+    "backup": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/backup.ts create",
+    "backup:verify": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/backup.ts verify",
+    "backup:restore": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/backup.ts restore",
+    "secrets:generate-key": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/secrets.ts generate-key",
+    "secrets:encrypt": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/secrets.ts encrypt"
+  },
+  "dependencies": {
+    "next": "16.5.0",
+    "qrcode-generator": "^2.0.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}
