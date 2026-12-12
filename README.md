@@ -16,7 +16,7 @@ A free, self-hosted CRM for a company that supplies cooling liquid to data cente
 | **Users** | 3 to 5 people across India, Europe and the Americas; under 100 customers |
 | **Status** | Handed over; the business owner reviewed it and approved it for use |
 | **Type** | Volunteer project, done for experience |
-| **Timeline** | One month, against a December 31, 2026 handover deadline |
+| **Timeline** | December 2026 (one month) |
 | **Cost to run** | $0. No subscriptions, no cloud service. Data stays on the owner's own computer. Avoids per-user CRM fees that commonly reach hundreds of dollars a year for a team this size (estimate) |
 | **Stack** | Next.js, React, TypeScript, Tailwind, SQLite (built into Node), no external services |
 | **Tests** | 152 automated tests |
