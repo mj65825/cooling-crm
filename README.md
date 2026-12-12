@@ -2,7 +2,7 @@
 
 A free, self-hosted CRM for a company that supplies cooling liquid to data centers. Designed, built and tested in one month.
 
-**[Try the interactive demo](https://YOUR-USERNAME.github.io/cooling-crm/)** (fictional data only; nothing you do is saved)
+**[Try the interactive demo](https://mj65825.github.io/cooling-crm/)** (fictional data only; nothing you do is saved)
 
 ![Dashboard](docs/images/dashboard.jpg)
 
