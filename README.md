@@ -16,7 +16,7 @@ A free, self-hosted CRM for a company that supplies cooling liquid to data cente
 | **Users** | 3 to 5 people across India, Europe and the Americas; under 100 customers |
 | **Type** | Volunteer project, done for experience |
 | **Timeline** | One month, against a December 31, 2026 handover deadline |
-| **Cost to run** | $0. No subscriptions, no cloud service. Data stays on the owner's own computer |
+| **Cost to run** | $0. No subscriptions, no cloud service. Data stays on the owner's own computer. Avoids per-user CRM fees that commonly reach hundreds of dollars a year for a team this size (estimate) |
 | **Stack** | Next.js, React, TypeScript, Tailwind, SQLite (built into Node), no external services |
 | **Tests** | 152 automated tests |
 
@@ -70,7 +70,7 @@ I do not claim the AI-generated code is risk-free. That is why the repo has test
 
 ## Status and honest limits
 
-The system is feature-complete for the agreed scope and tested, and is being prepared for handover to the business. I security-tested and reviewed it myself, but it has **not** had a third-party security review or a legal privacy review, and I make no compliance claims. Not built yet: CSV import/export, an audit-log viewer page, a settings screen, recovery codes. See [SECURITY.md](SECURITY.md) and [BACKUPS.md](BACKUPS.md).
+The system is feature-complete for the agreed scope and tested, and has been handed over to the business, whose owner reviewed it and approved it for use. I security-tested and reviewed it myself, but it has **not** had a third-party security review or a legal privacy review, and I make no compliance claims. Not built yet: CSV import/export, an audit-log viewer page, a settings screen, recovery codes. See [SECURITY.md](SECURITY.md) and [BACKUPS.md](BACKUPS.md).
 
 ## About the demo page
 
