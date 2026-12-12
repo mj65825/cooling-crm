@@ -14,6 +14,7 @@ A free, self-hosted CRM for a company that supplies cooling liquid to data cente
 | **Problem** | Deals, contacts and pricing lived in Excel spreadsheets and handwritten notes |
 | **Solution** | A custom web CRM: pipeline by stage, multi-currency totals, follow-up reminders, role-based access, two-factor sign-in |
 | **Users** | 3 to 5 people across India, Europe and the Americas; under 100 customers |
+| **Type** | Volunteer project, done for experience |
 | **Timeline** | One month, against a December 31, 2026 handover deadline |
 | **Cost to run** | $0. No subscriptions, no cloud service. Data stays on the owner's own computer |
 | **Stack** | Next.js, React, TypeScript, Tailwind, SQLite (built into Node), no external services |
@@ -46,7 +47,7 @@ Designed around least privilege and the realities of a small team handling sensi
 
 | Area | What I implemented |
 |---|---|
-| Sign-in | Scrypt password hashing, TOTP two-factor codes (single-use), lockout after 5 failures, rate limiting |
+| Sign-in | Salted scrypt password hashing (slow and memory-hard), TOTP two-factor codes (single-use), lockout after 5 failures, rate limiting |
 | Passwords | 12 to 128 characters, blocks common, sequential, repeated, keyboard-walk and personal-info passwords |
 | Invites | 256-bit random link (only its hash is stored) plus an 8-digit PIN sent by a different channel; 5 wrong PINs destroys the invite |
 | Access control | Role scoping enforced in one data layer; records you cannot see return "Not found" |
@@ -69,7 +70,7 @@ I do not claim the AI-generated code is risk-free. That is why the repo has test
 
 ## Status and honest limits
 
-The system is feature-complete for the agreed scope and tested, and is being prepared for handover to the business. It has **not** had an independent security review or a legal privacy review, and I make no compliance claims. Not built yet: CSV import/export, an audit-log viewer page, a settings screen, recovery codes. See [SECURITY.md](SECURITY.md) and [BACKUPS.md](BACKUPS.md).
+The system is feature-complete for the agreed scope and tested, and is being prepared for handover to the business. I security-tested and reviewed it myself, but it has **not** had a third-party security review or a legal privacy review, and I make no compliance claims. Not built yet: CSV import/export, an audit-log viewer page, a settings screen, recovery codes. See [SECURITY.md](SECURITY.md) and [BACKUPS.md](BACKUPS.md).
 
 ## About the demo page
 
